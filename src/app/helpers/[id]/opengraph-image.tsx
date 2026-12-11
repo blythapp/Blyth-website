@@ -3,6 +3,7 @@ import { fetchPublicProvider } from "@/lib/providers";
 import {
   OG_COLORS,
   OG_SIZE,
+  OG_IMAGE_LIMITS,
   loadOgFonts,
   fetchImageAsDataUri,
   OgBadge,
@@ -33,8 +34,8 @@ export default async function Image({ params }: { params: Params }) {
     provider.reviewCount > 0 ? `${provider.reviewCount} review${provider.reviewCount === 1 ? "" : "s"}` : null;
   const initial = provider.fullName.trim().charAt(0).toUpperCase() || "?";
   const [avatarDataUri, coverDataUri] = await Promise.all([
-    provider.avatarUrl ? fetchImageAsDataUri(provider.avatarUrl) : Promise.resolve(null),
-    provider.coverImageUrl ? fetchImageAsDataUri(provider.coverImageUrl) : Promise.resolve(null),
+    provider.avatarUrl ? fetchImageAsDataUri(provider.avatarUrl, OG_IMAGE_LIMITS) : Promise.resolve(null),
+    provider.coverImageUrl ? fetchImageAsDataUri(provider.coverImageUrl, OG_IMAGE_LIMITS) : Promise.resolve(null),
   ]);
   const backgroundImage = coverDataUri ?? avatarDataUri ?? null;
 

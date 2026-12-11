@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-export { fetchImageAsDataUri } from "./urlSafety";
+export { fetchImageAsDataUri, OG_IMAGE_LIMITS } from "./urlSafety";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";

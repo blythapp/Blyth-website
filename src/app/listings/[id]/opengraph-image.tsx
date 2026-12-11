@@ -3,6 +3,7 @@ import { fetchPublicListing } from "@/lib/listings";
 import {
   OG_COLORS,
   OG_SIZE,
+  OG_IMAGE_LIMITS,
   loadOgFonts,
   fetchImageAsDataUri,
   OgBadge,
@@ -35,7 +36,7 @@ export default async function Image({ params }: { params: Params }) {
   const providerName = listing.provider?.fullName ?? null;
   const ratingLabel = listing.reviewCount > 0 ? `★ ${listing.rating.toFixed(1)} (${listing.reviewCount})` : null;
   const rawCoverImage = listing.images[0]?.url ?? null;
-  const coverImage = rawCoverImage ? await fetchImageAsDataUri(rawCoverImage) : null;
+  const coverImage = rawCoverImage ? await fetchImageAsDataUri(rawCoverImage, OG_IMAGE_LIMITS) : null;
 
   const fonts = loadOgFonts();
 

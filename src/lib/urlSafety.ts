@@ -64,10 +64,11 @@ export interface SafeFetchResult {
 export async function fetchViaPinnedConnection(
   parsed: URL,
   resolved: SafeAddress,
-  opts?: { allowedContentTypes?: Set<string> },
+  opts?: { allowedContentTypes?: Set<string>; maxBytes?: number },
 ): Promise<SafeFetchResult | null> {
   const client = parsed.protocol === "https:" ? https : http;
   const allowedTypes = opts?.allowedContentTypes;
+  const maxBytes = opts?.maxBytes ?? MAX_FETCH_BYTES;
 
   return new Promise((resolve) => {
     const req = client.request(
@@ -96,7 +97,7 @@ export async function fetchViaPinnedConnection(
           return;
         }
         const contentLength = Number(res.headers["content-length"] ?? 0);
-        if (contentLength > MAX_FETCH_BYTES) {
+        if (contentLength > maxBytes) {
           res.destroy();
           resolve(null);
           return;
@@ -106,7 +107,7 @@ export async function fetchViaPinnedConnection(
         let total = 0;
         res.on("data", (chunk: Buffer) => {
           total += chunk.length;
-          if (total > MAX_FETCH_BYTES) {
+          if (total > maxBytes) {
             res.destroy();
             resolve(null);
             return;
@@ -132,7 +133,7 @@ export async function fetchViaPinnedConnection(
 
 export async function fetchSafely(
   url: string,
-  opts?: { allowedContentTypes?: Set<string> },
+  opts?: { allowedContentTypes?: Set<string>; maxBytes?: number },
 ): Promise<SafeFetchResult | null> {
   let parsed: URL;
   try {
@@ -153,26 +154,56 @@ const ALLOWED_IMAGE_TYPES = new Set(["image/png", "image/jpeg", "image/jpg", "im
 const MAX_IMAGE_DIMENSION = 2048;
 const MAX_IMAGE_PIXELS = MAX_IMAGE_DIMENSION * MAX_IMAGE_DIMENSION;
 
-function isWithinDimensionLimits(dims: ImageDimensions | null): dims is ImageDimensions {
+export interface ImageFetchLimits {
+  maxDimension: number;
+  maxPixels: number;
+  maxBytes: number;
+}
+
+const DEFAULT_IMAGE_LIMITS: ImageFetchLimits = {
+  maxDimension: MAX_IMAGE_DIMENSION,
+  maxPixels: MAX_IMAGE_PIXELS,
+  maxBytes: MAX_FETCH_BYTES,
+};
+
+// Open Graph cards render into 1200x630 and the renderer downscales the source,
+// so full-resolution phone photos (e.g. listing covers) are fine to embed here
+// even though the public photo proxy keeps the stricter default limits.
+export const OG_IMAGE_LIMITS: ImageFetchLimits = {
+  maxDimension: 6000,
+  maxPixels: 6000 * 4500,
+  maxBytes: 12 * 1024 * 1024,
+};
+
+function isWithinDimensionLimits(
+  dims: ImageDimensions | null,
+  limits: ImageFetchLimits = DEFAULT_IMAGE_LIMITS,
+): dims is ImageDimensions {
   if (!dims) return false;
-  return dims.width <= MAX_IMAGE_DIMENSION && dims.height <= MAX_IMAGE_DIMENSION && dims.width * dims.height <= MAX_IMAGE_PIXELS;
+  return dims.width <= limits.maxDimension && dims.height <= limits.maxDimension && dims.width * dims.height <= limits.maxPixels;
 }
 
 export interface SafeImageFetchResult extends SafeFetchResult {
   format: ImageDimensions["format"];
 }
 
-export async function fetchImageSafely(url: string): Promise<SafeImageFetchResult | null> {
-  const result = await fetchSafely(url, { allowedContentTypes: ALLOWED_IMAGE_TYPES });
+export async function fetchImageSafely(
+  url: string,
+  limits: ImageFetchLimits = DEFAULT_IMAGE_LIMITS,
+): Promise<SafeImageFetchResult | null> {
+  const result = await fetchSafely(url, { allowedContentTypes: ALLOWED_IMAGE_TYPES, maxBytes: limits.maxBytes });
   if (!result) return null;
 
   const dims = getImageDimensions(result.body);
-  if (!isWithinDimensionLimits(dims)) return null;
+  if (!isWithinDimensionLimits(dims, limits)) return null;
 
   return { ...result, format: dims.format };
 }
 
-export async function fetchImageAsDataUri(url: string): Promise<string | null> {
+export async function fetchImageAsDataUri(
+  url: string,
+  limits: ImageFetchLimits = DEFAULT_IMAGE_LIMITS,
+): Promise<string | null> {
   const dataUriMatch = url.match(/^data:image\/(?:png|jpe?g|webp);base64,(.+)$/is);
   if (dataUriMatch) {
     let decoded: Buffer;
@@ -182,11 +213,11 @@ export async function fetchImageAsDataUri(url: string): Promise<string | null> {
       return null;
     }
     const dims = getImageDimensions(decoded);
-    if (!isWithinDimensionLimits(dims)) return null;
+    if (!isWithinDimensionLimits(dims, limits)) return null;
     return url;
   }
 
-  const result = await fetchImageSafely(url);
+  const result = await fetchImageSafely(url, limits);
   if (!result) return null;
   return `data:${IMAGE_CONTENT_TYPE[result.format]};base64,${result.body.toString("base64")}`;
 }
