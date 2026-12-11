@@ -26,28 +26,15 @@ function detectPlatform(ua: string): Platform {
   return "unknown";
 }
 
-// In-app browsers (Snapchat, Instagram, etc.) are sandboxed by the OS and can't
-// launch other apps — neither custom schemes nor universal links work inside them.
-// The only reliable path is for the user to reopen the page in their real browser.
-function detectInApp(ua: string): string | null {
-  if (/Snapchat/i.test(ua)) return "Snapchat";
-  if (/Instagram/i.test(ua)) return "Instagram";
-  if (/FBAN|FBAV|FB_IAB/i.test(ua)) return "Facebook";
-  if (/Musical_ly|BytedanceWebview|TikTok/i.test(ua)) return "TikTok";
-  if (/Line\//i.test(ua)) return "LINE";
-  if (/Pinterest/i.test(ua)) return "Pinterest";
-  return null;
-}
-
 export function OpenInAppButtons({ iosApp, androidApp, iosStore, androidStore }: Props) {
   const ua = useSyncExternalStore(subscribe, getUserAgent, () => "");
-  const env = { platform: detectPlatform(ua), inApp: detectInApp(ua) };
+  const platform = detectPlatform(ua);
 
   if (!iosStore && !androidStore) {
     return <p className="open-in-app-hint">The Blyth app is coming soon.</p>;
   }
 
-  if (env.platform === "unknown") {
+  if (platform === "unknown") {
     return (
       <div className="open-in-app-buttons">
         {iosStore && (
@@ -64,24 +51,12 @@ export function OpenInAppButtons({ iosApp, androidApp, iosStore, androidStore }:
     );
   }
 
-  const appUrl = env.platform === "android" ? androidApp : iosApp;
-  const storeUrl = env.platform === "android" ? androidStore : iosStore;
-
-  const openApp = (e: React.MouseEvent) => {
-    e.preventDefault();
-    // Inside an iOS in-app browser, custom schemes are blocked. "x-safari-https://"
-    // kicks the page out to Safari, where the universal link opens the app.
-    if (env.inApp && env.platform === "ios") {
-      const httpsHref = window.location.href.replace(/^http:/, "https:");
-      window.location.href = `x-safari-${httpsHref}`;
-      return;
-    }
-    window.location.href = appUrl;
-  };
+  const appUrl = platform === "android" ? androidApp : iosApp;
+  const storeUrl = platform === "android" ? androidStore : iosStore;
 
   return (
     <div className="open-in-app-buttons">
-      <a className="btn btn-accent" href={appUrl} onClick={openApp}>
+      <a className="btn btn-accent" href={appUrl}>
         Open in the Blyth app
       </a>
       {storeUrl && (
