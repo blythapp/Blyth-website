@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 type Platform = "ios" | "android" | "unknown";
 
@@ -11,9 +11,17 @@ type Props = {
   androidStore: string;
 };
 
+function subscribe() {
+  return () => {};
+}
+
+function getUserAgent(): string {
+  return typeof navigator !== "undefined" ? navigator.userAgent : "";
+}
+
 function detectPlatform(ua: string): Platform {
-  const iPadOS = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
   if (/Android/i.test(ua)) return "android";
+  const iPadOS = typeof navigator !== "undefined" && navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
   if (/iPhone|iPad|iPod/i.test(ua) || iPadOS) return "ios";
   return "unknown";
 }
@@ -32,12 +40,8 @@ function detectInApp(ua: string): string | null {
 }
 
 export function OpenInAppButtons({ iosApp, androidApp, iosStore, androidStore }: Props) {
-  const [env, setEnv] = useState<{ platform: Platform; inApp: string | null }>({ platform: "unknown", inApp: null });
-
-  useEffect(() => {
-    const ua = navigator.userAgent;
-    setEnv({ platform: detectPlatform(ua), inApp: detectInApp(ua) });
-  }, []);
+  const ua = useSyncExternalStore(subscribe, getUserAgent, () => "");
+  const env = { platform: detectPlatform(ua), inApp: detectInApp(ua) };
 
   if (!iosStore && !androidStore) {
     return <p className="open-in-app-hint">The Blyth app is coming soon.</p>;
