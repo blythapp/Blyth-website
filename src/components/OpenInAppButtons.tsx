@@ -81,26 +81,6 @@ export function OpenInAppButtons({ iosApp, androidApp, iosStore, androidStore }:
 
   return (
     <div className="open-in-app-buttons">
-      {env.inApp && (
-        <div
-          style={{
-            background: "#fff6ec",
-            border: "1px solid #f0d9bd",
-            borderRadius: 14,
-            padding: "12px 14px",
-            fontSize: 14,
-            lineHeight: 1.5,
-            color: "#8a5a1f",
-            marginBottom: 4,
-            textAlign: "left",
-          }}
-        >
-          <strong>Opening from {env.inApp}?</strong> Tap <strong>Open in the Blyth app</strong> below. If nothing happens,{" "}
-          {env.inApp} is blocking it — tap the <strong>{env.platform === "ios" ? "•••" : "⋮"} menu</strong> (top right) and choose{" "}
-          <strong>Open in browser</strong>.
-        </div>
-      )}
-
       <a className="btn btn-accent" href={appUrl} onClick={openApp}>
         Open in the Blyth app
       </a>
