@@ -123,7 +123,7 @@ export default function Navbar({ launched }: { launched: boolean }) {
             window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
           }}
         >
-          <Image src="/images/logo-full-trim.png" alt="Blyth" width={690} height={240} priority draggable={false} />
+          <Image src="/images/logo-full-trim-dark.png" alt="Blyth" width={690} height={240} priority draggable={false} />
         </Link>
 
         {!minimal && <nav className="bl-nav-links">{renderLinks()}</nav>}

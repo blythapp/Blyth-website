@@ -277,7 +277,7 @@ export default function HomePage({ qrSvg }: { qrSvg: string }) {
                 <div
                   className="bl-qr-code"
                   role="img"
-                  aria-label="QR code for blythapp.com"
+                  aria-label="QR code to get the Blyth app"
                   dangerouslySetInnerHTML={{ __html: qrSvg }}
                 />
                 <span>

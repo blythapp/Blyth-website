@@ -1,12 +1,12 @@
 :root {
-  --bg: #0e0e0e;
-  --bg-alt: #101010;
-  --surface: #1a1a1a;
-  --surface-2: #292929;
-  --border: rgba(255, 255, 255, 0.08);
-  --text: #ffffff;
-  --text-muted: #a8a8a8;
-  --text-faint: #7a7a7a;
+  --bg: #f6f2e9;
+  --bg-alt: #efe9db;
+  --surface: #ffffff;
+  --surface-2: #f1ece0;
+  --border: rgba(21, 24, 28, 0.1);
+  --text: #0f1114;
+  --text-muted: #2a2823;
+  --text-faint: #46443d;
   --accent: #d98a3d;
   --accent-light: #f2ac6b;
   --accent-soft: rgba(217, 138, 61, 0.12);
@@ -91,7 +91,7 @@ img {
 .btn-dark {
   background: #000;
   color: #fff;
-  border: 0.0625rem solid rgba(255, 255, 255, 0.15);
+  border: 0.0625rem solid rgba(21, 24, 28, 0.15);
 }
 
 .btn-dark:hover {
@@ -114,7 +114,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(14, 14, 14, 0.82);
+  background: rgba(246, 242, 233, 0.86);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom: 0.0625rem solid var(--border);
@@ -902,7 +902,7 @@ img {
 }
 
 .mid-cta-inner {
-  border-top: 0.125rem solid rgba(255, 255, 255, 0.35);
+  border-top: 0.125rem solid rgba(21, 24, 28, 0.35);
   padding-top: 4rem;
   display: flex;
   justify-content: space-between;
@@ -939,7 +939,7 @@ img {
   top: 50%;
   left: 50%;
   border-radius: 50%;
-  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border: 1px dashed rgba(21, 24, 28, 0.14);
   transform: translate(-50%, -50%);
 }
 .mid-cta-radar-ring--1 {
@@ -1888,7 +1888,7 @@ img {
   top: 42px;
   height: 2px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(21, 24, 28, 0.1);
   z-index: 0;
 }
 
@@ -2313,7 +2313,7 @@ img {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  background: linear-gradient(110deg, transparent 30%, rgba(21, 24, 28, 0.45) 50%, transparent 70%);
   transform: translateX(-100%);
   animation: store-soon-shine 2.8s ease-in-out 1s 2;
 }
@@ -2418,7 +2418,7 @@ img {
 .cs-dots {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(21, 24, 28, 0.09) 1px, transparent 1px);
   background-size: 28px 28px;
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 30%, transparent 80%);
   mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 30%, transparent 80%);
@@ -2671,8 +2671,8 @@ img {
   width: 100%;
   padding: 12px 14px;
   border-radius: 8px;
-  border: 1.5px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid rgba(21, 24, 28, 0.14);
+  background: rgba(21, 24, 28, 0.04);
   color: var(--text);
   font: inherit;
   font-size: 16px;

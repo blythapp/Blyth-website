@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import PageReveal from "@/components/PageReveal";
 import { ProxiedPhoto } from "@/components/ProxiedPhoto";
 import { OpenInAppButtons } from "@/components/OpenInAppButtons";
+import { OpenInBlythPopup } from "@/components/OpenInBlythPopup";
 import { ShareQrCode } from "@/components/ShareQrCode";
 import { appLinksFor, STORE_URLS, webUrlFor } from "@/lib/appLinks";
 import { fetchPublicListing } from "@/lib/listings";
@@ -45,6 +46,7 @@ export default async function ListingPage({ params }: { params: Params }) {
   return (
     <main className="helper-page">
       <div className="container">
+        <OpenInBlythPopup iosApp={app.ios} androidApp={app.android} />
         <PageReveal>
           <div className="listing-card">
             <div className="listing-card-image">

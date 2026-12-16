@@ -26,6 +26,13 @@ function detectPlatform(ua: string): Platform {
   return "unknown";
 }
 
+// Snapchat's in-app browser is sandboxed: tapping a blyth:// deep link there does
+// nothing, so we don't offer the dead button. The one action that works is
+// Snapchat's own "Open in Browser", after which the link opens the app normally.
+function isSnapchat(ua: string): boolean {
+  return /Snapchat/i.test(ua);
+}
+
 export function OpenInAppButtons({ iosApp, androidApp, iosStore, androidStore }: Props) {
   const ua = useSyncExternalStore(subscribe, getUserAgent, () => "");
   const platform = detectPlatform(ua);
@@ -53,6 +60,22 @@ export function OpenInAppButtons({ iosApp, androidApp, iosStore, androidStore }:
 
   const appUrl = platform === "android" ? androidApp : iosApp;
   const storeUrl = platform === "android" ? androidStore : iosStore;
+
+  if (isSnapchat(ua)) {
+    return (
+      <div className="open-in-app-buttons">
+        <p className="open-in-app-hint">
+          To open this in the Blyth app, tap the <strong>•••</strong> menu at the top and choose{" "}
+          <strong>&ldquo;Open in Browser&rdquo;</strong>.
+        </p>
+        {storeUrl && (
+          <a className="btn btn-light" href={storeUrl}>
+            Don&rsquo;t have the app yet? Get it
+          </a>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="open-in-app-buttons">

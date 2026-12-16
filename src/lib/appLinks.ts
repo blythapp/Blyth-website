@@ -9,8 +9,9 @@ export const IOS_BUNDLE_ID = process.env.NEXT_PUBLIC_IOS_BUNDLE_ID ?? "com.blyth
 export const IOS_APP_ID = process.env.NEXT_PUBLIC_IOS_APP_ID ?? "";
 
 export const STORE_URLS = {
-  ios: process.env.NEXT_PUBLIC_APP_STORE_URL ?? "",
-  android: process.env.NEXT_PUBLIC_PLAY_STORE_URL ?? "",
+  ios: process.env.NEXT_PUBLIC_APP_STORE_URL || (IOS_APP_ID ? `https://apps.apple.com/app/id${IOS_APP_ID}` : ""),
+  android:
+    process.env.NEXT_PUBLIC_PLAY_STORE_URL || `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}`,
 };
 
 const WEB_PATH: Record<ShareType, string> = { listing: "listings", helper: "helpers", feed: "feed" };

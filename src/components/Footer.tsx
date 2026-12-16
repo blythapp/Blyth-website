@@ -19,7 +19,7 @@ export default function Footer() {
         <div className="bl-foot-top">
           <div>
             <TopLink className="bl-logo">
-              <Image src="/images/logo-full-trim.png" alt="Blyth" width={690} height={240} draggable={false} />
+              <Image src="/images/logo-full-trim-dark.png" alt="Blyth" width={690} height={240} draggable={false} />
             </TopLink>
             <p className="bl-foot-desc">Book trusted local Helpers and buy from neighbors near you.</p>
             <nav aria-label="Footer">
