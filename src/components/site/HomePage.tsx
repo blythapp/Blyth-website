@@ -77,7 +77,7 @@ export default function HomePage({ qrSvg }: { qrSvg: string }) {
             </div>
             <div className="bl-par">
               <div className="bl-rv" style={delay(0.59)}>
-                <Phone src="/images/site/discover.jpg" alt="The Blyth Discover feed" priority />
+                <Phone src="/images/site/home.jpg" alt="The Blyth home screen" priority />
               </div>
             </div>
           </div>
@@ -135,7 +135,7 @@ export default function HomePage({ qrSvg }: { qrSvg: string }) {
               </div>
               <div className="bl-par">
                 <div className="bl-rv">
-                  <Phone src="/images/site/home.jpg" alt="The Blyth home screen" />
+                  <Phone src="/images/site/discover.jpg" alt="The Blyth Discover feed" />
                 </div>
               </div>
               <div className="bl-feat-col">
